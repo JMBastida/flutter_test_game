@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "943418186084",
+    "project_id": "recipes-helper-338a7",
+    "storage_bucket": "recipes-helper-338a7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:943418186084:android:b6bd05d66e1a2567ff4271",
+        "android_client_info": {
+          "package_name": "com.jmbastida.test_game.test_juego"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB_E3ZpymqQVi_YgomS-MB8-qRUjKecgAo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
