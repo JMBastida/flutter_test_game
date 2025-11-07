@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:liquid_glass_renderer/experimental.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:test_juego/screens/quiz_screen.dart';
 import '../l10n/app_localizations.dart';
 import '../models/quiz_config_model.dart';
@@ -94,106 +96,117 @@ class HomeScreen extends StatelessWidget {
       }
     }
   }
-  void _navigateToLeaderboard(BuildContext context) {
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const LeaderboardScreen()),
-    );
-  }
-  void _navigateToSettings(BuildContext context) {
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(builder: (context) => const SettingsScreen()),
-      );
-
-  }
 
   // --- ---
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    // Usamos MediaQuery para adaptar el tamaño de los botones
     final screenSize = MediaQuery.of(context).size;
     final buttonWidth = screenSize.width * 0.7; // 70% del ancho
-    final buttonStyle = ElevatedButton.styleFrom(
-      minimumSize: Size(buttonWidth, 60), // Tamaño fijo
-      textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-      padding: const EdgeInsets.symmetric(vertical: 16),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(30), // Botones redondeados
+
+    // 1. Ya no hay Scaffold ni Container con degradado.
+    // MainScreen lo proporciona.
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+
+          // 2. TÍTULO CON EFECTO 'Glassify' (Experimental)
+          Glassify(
+            settings: const LiquidGlassSettings(
+              thickness: 7,
+              glassColor: Color(0x66A4A6FF), // Un tinte blanco más fuerte
+              lightIntensity: 1.0,
+              ambientStrength: 1.0
+            ),
+            child: Text(
+              l10n.appTitle,
+              style: TextStyle(
+                fontSize: 58,
+                fontWeight: FontWeight.bold,
+                color: Colors.white, // El color del texto es clave
+                shadows: [
+                  Shadow(
+                    blurRadius: 10.0,
+                    color: Colors.black.withOpacity(0.3),
+                    offset: Offset(2.0, 2.0),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 80),
+
+          // --- 3. BOTONES DE JUEGO CON EFECTO "LÍQUIDO" Y "ELÁSTICO" ---
+
+          // Botón: Test Diario
+          _buildGlassButton(
+            context: context,
+            width: buttonWidth,
+            label: l10n.dailyQuizButton,
+            icon: Icons.calendar_today,
+            onTap: () => _navigateToDailyQuiz(context),
+          ),
+          const SizedBox(height: 20),
+
+          // Botón: Modo General
+          _buildGlassButton(
+            context: context,
+            width: buttonWidth,
+            label: l10n.generalQuizButton,
+            icon: Icons.play_arrow,
+            onTap: () => _navigateToGeneralQuiz(context),
+          ),
+        ],
       ),
     );
+  }
 
-    return Scaffold(
-      body: Container(
-        // Fondo degradado (opcional, pero da un look de app)
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Theme.of(context).colorScheme.primary,
-              Theme.of(context).colorScheme.background,
-            ],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
+  // 4. Widget helper para los botones de vidrio líquido
+  Widget _buildGlassButton({
+    required BuildContext context,
+    required double width,
+    required String label,
+    required IconData icon,
+    required VoidCallback onTap,
+  }) {
+    // Efecto "gelatinoso" al pulsar/arrastrar
+    return LiquidStretch(
+      stretch: 0.5, // Cuánto se estira
+      interactionScale: 1.05, // Cuánto crece al tocar
+      child: LiquidGlass.withOwnLayer(
+        settings: const LiquidGlassSettings(
+          thickness: 10,
+          blur: 10.0,
+          glassColor: Color(0x30FFFFFF), // Tinte blanco sutil
         ),
-        child: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              // Título (Placeholder)
-              Text(
-          l10n.appTitle,
-                style: TextStyle(
-                  fontSize: 48,
-                  fontWeight: FontWeight.bold,
-                  color: Theme.of(context).colorScheme.onPrimary,
-                  shadows: [
-                    Shadow(
-                      blurRadius: 10.0,
-                      color: Colors.black.withOpacity(0.3),
-                      offset: const Offset(2.0, 2.0),
+        shape: LiquidRoundedSuperellipse(borderRadius: 30),
+        child: GlassGlow( // Efecto de brillo al tocar
+          glowColor: Colors.white.withOpacity(0.15),
+          child: SizedBox(
+            height: 60,
+            width: width,
+            child: InkWell( // InkWell para la detección de 'onTap'
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(30),
+              child: Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: Colors.white),
+                    const SizedBox(width: 12),
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 80),
-
-              // --- Botones del Menú ---
-
-              ElevatedButton.icon(
-                icon: const Icon(Icons.calendar_today),
-                label: Text(l10n.dailyQuizButton),
-                style: buttonStyle,
-                onPressed: () => _navigateToDailyQuiz(context),
-              ),
-              const SizedBox(height: 20),
-
-              ElevatedButton.icon(
-                icon: const Icon(Icons.play_arrow),
-                label: Text(l10n.generalQuizButton),
-                style: buttonStyle,
-                onPressed: () => _navigateToGeneralQuiz(context),
-              ),
-              const SizedBox(height: 20),
-
-              ElevatedButton.icon(
-                icon: const Icon(Icons.leaderboard),
-                label: Text(l10n.leaderboardButton),
-                style: buttonStyle,
-                onPressed: () => _navigateToLeaderboard(context),
-              ),
-              const SizedBox(height: 20),
-
-              ElevatedButton.icon(
-                icon: const Icon(Icons.settings),
-                label: Text(l10n.settingsButton),
-                style: buttonStyle,
-                onPressed: () => _navigateToSettings(context),
-              ),
-            ],
+            ),
           ),
         ),
       ),

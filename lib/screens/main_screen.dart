@@ -17,6 +17,8 @@ class _MainScreenState extends State<MainScreen> {
   // 2. Estado para saber qué pestaña está seleccionada
   int _selectedIndex = 0;
 
+  Alignment _backgroundAlignment = Alignment.centerLeft;
+
   // 3. Lista de las páginas que se mostrarán
   static const List<Widget> _pages = <Widget>[
     HomeScreen(), // Índice 0
@@ -28,19 +30,42 @@ class _MainScreenState extends State<MainScreen> {
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
+      // 2. ACTUALIZA LA ALINEACIÓN BASÁNDOTE EN LA PESTAÑA SELECCIONADA
+      switch (index) {
+        case 0: // Home
+          _backgroundAlignment = Alignment.centerLeft;
+          break;
+        case 1: // Leaderboard (centro)
+          _backgroundAlignment = Alignment.center;
+          break;
+        case 2: // Settings (derecha)
+          _backgroundAlignment = Alignment.centerRight;
+          break;
+      }
     });
   }
 
   @override
   Widget build(BuildContext context) {
     // 5. El fondo degradado sobre el que se verá el vidrio
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 600), // Velocidad de la animación
+      curve: Curves.linear,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.indigo, Colors.purple.shade800],
+        image: DecorationImage(
+          // 6. Apunta a la imagen que añadiste
+          image: const AssetImage('assets/images/bokeh-lights-3064.jpg'),
+          // 7. Asegura que la imagen cubra toda la pantalla
+          fit: BoxFit.cover,
+          alignment: _backgroundAlignment,
+          opacity: 0.8,
+          scale: 5,
+        ),
+        /*gradient: LinearGradient(
+          colors: [Colors.white, Colors.purple.shade800],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-        ),
+        ),*/
       ),
       child: Scaffold(
         backgroundColor: Colors.transparent, // ¡El Scaffold DEBE ser transparente!
