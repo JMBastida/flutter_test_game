@@ -49,16 +49,16 @@ class _MainScreenState extends State<MainScreen> {
   Widget build(BuildContext context) {
     // 5. El fondo degradado sobre el que se verá el vidrio
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 600), // Velocidad de la animación
-      curve: Curves.linear,
+      duration: const Duration(seconds: 3), // Velocidad de la animación
+      curve: Curves.elasticOut,
       decoration: BoxDecoration(
         image: DecorationImage(
           // 6. Apunta a la imagen que añadiste
-          image: const AssetImage('assets/images/bokeh-lights-3064.jpg'),
+          image: const AssetImage('assets/images/vertical_wall.jpg'),
           // 7. Asegura que la imagen cubra toda la pantalla
           fit: BoxFit.cover,
           alignment: _backgroundAlignment,
-          opacity: 0.8,
+          opacity: 0.7,
           scale: 5,
         ),
         /*gradient: LinearGradient(

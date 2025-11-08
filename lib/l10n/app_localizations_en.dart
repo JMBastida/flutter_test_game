@@ -21,6 +21,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get generalQuizButton => 'General Mode';
 
   @override
+  String get iqTestButton => 'IQ Test';
+
+  @override
   String get leaderboardButton => 'Leaderboard';
 
   @override
@@ -46,6 +49,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configLives => 'Lives:';
+
+  @override
+  String get questionLabel => 'Question';
 
   @override
   String get configQuestionCount => 'Number of Questions:';
@@ -83,4 +89,50 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get comeBackTomorrow =>
       'You have already completed today\'s test. Come back tomorrow!';
+
+  @override
+  String get loadingQuestionsError => 'Could not load questions.';
+
+  @override
+  String get quizFinishedTitle => 'Quiz Finished!';
+
+  @override
+  String get iqLevelLabel => 'Your IQ Level (Estimated):';
+
+  @override
+  String get yourScoreWas => 'Your score was:';
+
+  @override
+  String get backToHomeButton => 'Back to Home';
+
+  @override
+  String get iqLevelGenius => 'Genius';
+
+  @override
+  String get iqLevelSuperior => 'Superior';
+
+  @override
+  String get iqLevelAverage => 'Average';
+
+  @override
+  String get iqLevelNeedsImprovement => 'Needs improvement';
+
+  @override
+  String get resultsMessageExcellent => 'Excellent! You are a genius.';
+
+  @override
+  String get resultsMessageGood => 'Good job! Keep it up.';
+
+  @override
+  String get resultsMessagePractice => 'You need more practice. Keep it up!';
+
+  @override
+  String get resultsTitleDaily => 'Daily Results';
+
+  @override
+  String get resultsTitleGeneral => 'General Results';
+
+  @override
+  String get comeBackIn3Days =>
+      'You have already completed this test. Come back in 3 days!';
 }

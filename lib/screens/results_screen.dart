@@ -1,10 +1,31 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
-import 'package:test_juego/models/quiz_enums.dart'; // Importa el modo (Diario/General)
+import 'package:test_juego/models/quiz_enums.dart';
+
+import '../l10n/app_localizations.dart';
 
 class ResultsScreen extends StatelessWidget {
   final int score;
   final int totalQuestions;
   final QuizMode mode;
+
+
+
+  String _getIQLevel(int , context) {
+    final l10n = AppLocalizations.of(context)!;
+    // Estas puntuaciones son ejemplos. ¡Ajústalos!
+    // Asumimos que 10 preguntas (100 puntos) - 30 seg (15 puntos) = 85
+    if (score > 80) {
+      return l10n.iqLevelGenius;
+    } else if (score > 60) {
+      return l10n.iqLevelSuperior;
+    } else if (score > 40) {
+      return l10n.iqLevelAverage;
+    } else {
+      return l10n.iqLevelNeedsImprovement;
+    }
+  }
 
   const ResultsScreen({
     super.key,
@@ -15,6 +36,7 @@ class ResultsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     // Calcula la puntuación máxima (asumiendo 10 puntos por pregunta)
     final int maxScore = totalQuestions * 10;
 
@@ -25,19 +47,22 @@ class ResultsScreen extends StatelessWidget {
     final String message;
     final Color color;
     if (percentage >= 0.8) {
-      message = '¡Excelente! Eres un genio.';
+      message = l10n.resultsMessageExcellent;
       color = Colors.green.shade700;
     } else if (percentage >= 0.5) {
-      message = '¡Buen trabajo! Sigue así.';
+      message = l10n.resultsMessageGood;
       color = Colors.orange.shade700;
     } else {
-      message = 'Necesitas practicar más. ¡Ánimo!';
+      message = l10n.resultsMessagePractice;
       color = Colors.red.shade700;
     }
 
+    final bool isIQTest = (mode == QuizMode.iq);
+    final String iqLevel = _getIQLevel(score, context);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text(mode == QuizMode.daily ? 'Resultados Diarios' : 'Resultados Generales'),
+        title: Text(mode == QuizMode.daily ? l10n.resultsTitleDaily : l10n.resultsTitleGeneral),
         automaticallyImplyLeading: false, // Evita que el usuario use el botón de atrás
       ),
       body: Center(
@@ -54,23 +79,45 @@ class ResultsScreen extends StatelessWidget {
               const SizedBox(height: 20),
 
               Text(
-                '¡Quiz Finalizado!',
+                l10n.quizFinishedTitle,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 30),
-
-              // Puntuación en formato legible
-              Text(
-                'Tu puntuación fue:',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              Text(
-                '$score / $maxScore pts',
-                style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: color,
+              if (isIQTest)
+                Column(
+                  children: [
+                    Text(
+                      l10n.iqLevelLabel,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Text(
+                      iqLevel, // "Genio", "Promedio", etc.
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color,
+                      ),
+                    ),
+                  ],
+                )
+              else
+                // La vista de puntuación que ya tenías
+                Column(
+                  children: [
+                    // Puntuación en formato legible
+                    Text(
+                      l10n.yourScoreWas,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Text(
+                      '$score / $maxScore pts',
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: color,
+                      ),
+                    ),
+                  ],
                 ),
-              ),
+
               const SizedBox(height: 10),
 
               // Mensaje motivacional
@@ -84,7 +131,7 @@ class ResultsScreen extends StatelessWidget {
               // Botón Volver al Inicio (con la lógica de retorno de valor)
               ElevatedButton.icon(
                 icon: const Icon(Icons.home),
-                label: const Text('Volver al Inicio'),
+                label: Text(l10n.backToHomeButton),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
                   textStyle: const TextStyle(fontSize: 18),

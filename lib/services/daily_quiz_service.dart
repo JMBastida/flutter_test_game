@@ -4,6 +4,7 @@ import 'package:intl/intl.dart'; // Necesitamos esto para formatear fechas
 class DailyQuizService {
 
   static const String _storageKey = 'lastDailyPlayDate';
+  static const String _iqKey = 'lastIQPlayTimestamp';
 
   // Devuelve la fecha de hoy como un String 'yyyy-MM-dd'
   String _getTodayDateString() {
@@ -30,5 +31,44 @@ class DailyQuizService {
   Future<void> clearDailyQuiz() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_storageKey);
+  }
+
+  /// Comprueba si han pasado 72 horas (3 días)
+  Future<bool> canPlayIQTest() async {
+    final prefs = await SharedPreferences.getInstance();
+    final lastPlayTimestampStr = prefs.getString(_iqKey);
+
+    // Si nunca ha jugado, puede jugar
+    if (lastPlayTimestampStr == null) {
+      return true;
+    }
+
+    try {
+      // Convierte el string guardado de nuevo a DateTime
+      final lastPlayTime = DateTime.parse(lastPlayTimestampStr);
+      final now = DateTime.now();
+
+      // Calcula la diferencia
+      final difference = now.difference(lastPlayTime);
+
+      // 3 días = 72 horas. Devuelve 'true' si la diferencia es >= 72 horas
+      return difference.inHours >= 72;
+
+    } catch (e) {
+      // Si hay un error al leer la fecha, deja jugar por si acaso
+      return true;
+    }
+  }
+
+  /// Guarda la marca de tiempo exacta de cuándo se jugó
+  Future<void> markIQTestAsPlayed() async {
+    final prefs = await SharedPreferences.getInstance();
+    // Guarda la fecha y hora actual completa como un string
+    await prefs.setString(_iqKey, DateTime.now().toIso8601String());
+  }
+
+  Future<void> clearIQTest() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_iqKey); // <--- Helper para tus pruebas
   }
 }

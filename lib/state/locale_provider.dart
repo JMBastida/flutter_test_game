@@ -14,7 +14,7 @@ class LocaleProvider extends ChangeNotifier {
   }
 
   // Carga el código de idioma (ej. 'es') guardado
-  void loadLocale() async {
+  Future<void> loadLocale() async {
     final prefs = await SharedPreferences.getInstance();
     final localeCode = prefs.getString(_localeKey);
 

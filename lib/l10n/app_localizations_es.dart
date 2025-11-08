@@ -21,6 +21,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get generalQuizButton => 'Modo General';
 
   @override
+  String get iqTestButton => 'Test de IQ';
+
+  @override
   String get leaderboardButton => 'Clasificación';
 
   @override
@@ -46,6 +49,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get configLives => 'Vidas:';
+
+  @override
+  String get questionLabel => 'Pregunta';
 
   @override
   String get configQuestionCount => 'Número de Preguntas:';
@@ -83,4 +89,50 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get comeBackTomorrow =>
       'Ya has completado el test de hoy. ¡Vuelve mañana!';
+
+  @override
+  String get loadingQuestionsError => 'No se pudieron cargar las preguntas.';
+
+  @override
+  String get quizFinishedTitle => '¡Quiz Finalizado!';
+
+  @override
+  String get iqLevelLabel => 'Tu nivel de CI (Estimado):';
+
+  @override
+  String get yourScoreWas => 'Tu puntuación fue:';
+
+  @override
+  String get backToHomeButton => 'Volver al Inicio';
+
+  @override
+  String get iqLevelGenius => 'Genio';
+
+  @override
+  String get iqLevelSuperior => 'Superior';
+
+  @override
+  String get iqLevelAverage => 'Promedio';
+
+  @override
+  String get iqLevelNeedsImprovement => 'Necesita mejorar';
+
+  @override
+  String get resultsMessageExcellent => '¡Excelente! Eres un genio.';
+
+  @override
+  String get resultsMessageGood => '¡Buen trabajo! Sigue así.';
+
+  @override
+  String get resultsMessagePractice => 'Necesitas practicar más. ¡Ánimo!';
+
+  @override
+  String get resultsTitleDaily => 'Resultados Diarios';
+
+  @override
+  String get resultsTitleGeneral => 'Resultados Generales';
+
+  @override
+  String get comeBackIn3Days =>
+      'Ya has completado este test. ¡Vuelve en 3 días!';
 }

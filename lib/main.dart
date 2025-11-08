@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:test_juego/screens/main_screen.dart';
+import 'package:test_juego/screens/splash_screen.dart';
 import 'firebase_options.dart';
 
 import 'l10n/app_localizations.dart';
@@ -65,7 +66,7 @@ class MyApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
 
-          home: const MainScreen(),
+          home: const SplashScreen(),
         );
       },
     );

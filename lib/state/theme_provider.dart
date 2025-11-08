@@ -13,7 +13,7 @@ class ThemeProvider extends ChangeNotifier {
   }
 
   // Carga la preferencia de tema desde SharedPreferences
-  void loadTheme() async {
+  Future<void> loadTheme() async {
     final prefs = await SharedPreferences.getInstance();
     // 'system' es el valor por defecto si no hay nada guardado
     final themeString = prefs.getString(_themeKey) ?? 'system';

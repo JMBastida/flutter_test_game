@@ -9,8 +9,6 @@ import '../services/daily_quiz_service.dart';
 import '../services/firebase_auth.dart';
 import '../services/firestore_service.dart';
 import '../widgets/general_quiz_config_dialog.dart';
-import 'leaderboard_screen.dart';
-import 'settings_screen.dart'; // Importa la pantalla de ajustes
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -96,8 +94,46 @@ class HomeScreen extends StatelessWidget {
       }
     }
   }
+  void _navigateToIQTest(BuildContext context) async {
+    // 1. Preparamos las herramientas
+    final dailyService = DailyQuizService(); // Usamos el mismo servicio
+    final l10n = AppLocalizations.of(context)!;
+    final scaffoldMessenger = ScaffoldMessenger.of(context);
 
-  // --- ---
+    // 2. Comprobamos si puede jugar con el NUEVO método
+    final bool canPlay = await dailyService.canPlayIQTest();
+
+    if (canPlay && context.mounted) {
+      // 3. SÍ PUEDE JUGAR: Navega al quiz
+      final config = QuizConfig(lives: 1, questionCount: 0);
+
+      final dynamic quizResult = await Navigator.push<Map<String, int>>(
+        context,
+        MaterialPageRoute(
+          builder: (context) => QuizScreen(
+            config: config,
+            mode: QuizMode.iq,
+          ),
+        ),
+      );
+
+      // 4. Al volver, si el quiz se completó, marca el tiempo
+      if (quizResult is Map<String, int>) {
+        print('--- DEBUG: Test de CI completado, guardando marca de tiempo... ---');
+        await dailyService.markIQTestAsPlayed(); // <-- ¡GUARDA LA MARCA!
+      }
+
+    } else if (context.mounted) {
+      // 5. NO PUEDE JUGAR: Muestra el SnackBar de 3 días
+      scaffoldMessenger.showSnackBar(
+        SnackBar(
+          content: Text(l10n.comeBackIn3Days), // <-- Usa la nueva traducción
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -156,6 +192,15 @@ class HomeScreen extends StatelessWidget {
             label: l10n.generalQuizButton,
             icon: Icons.play_arrow,
             onTap: () => _navigateToGeneralQuiz(context),
+          ),
+          const SizedBox(height: 20),
+
+          _buildGlassButton(
+            context: context,
+            width: buttonWidth,
+            label: l10n.iqTestButton, // "Test de CI"
+            icon: Icons.psychology, // Icono de cerebro/psicología
+            onTap: () => _navigateToIQTest(context),
           ),
         ],
       ),

@@ -126,6 +126,12 @@ abstract class AppLocalizations {
   /// **'General Mode'**
   String get generalQuizButton;
 
+  /// No description provided for @iqTestButton.
+  ///
+  /// In en, this message translates to:
+  /// **'IQ Test'**
+  String get iqTestButton;
+
   /// No description provided for @leaderboardButton.
   ///
   /// In en, this message translates to:
@@ -179,6 +185,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lives:'**
   String get configLives;
+
+  /// No description provided for @questionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Question'**
+  String get questionLabel;
 
   /// No description provided for @configQuestionCount.
   ///
@@ -251,6 +263,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have already completed today\'s test. Come back tomorrow!'**
   String get comeBackTomorrow;
+
+  /// No description provided for @loadingQuestionsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load questions.'**
+  String get loadingQuestionsError;
+
+  /// No description provided for @quizFinishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz Finished!'**
+  String get quizFinishedTitle;
+
+  /// No description provided for @iqLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your IQ Level (Estimated):'**
+  String get iqLevelLabel;
+
+  /// No description provided for @yourScoreWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score was:'**
+  String get yourScoreWas;
+
+  /// No description provided for @backToHomeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHomeButton;
+
+  /// No description provided for @iqLevelGenius.
+  ///
+  /// In en, this message translates to:
+  /// **'Genius'**
+  String get iqLevelGenius;
+
+  /// No description provided for @iqLevelSuperior.
+  ///
+  /// In en, this message translates to:
+  /// **'Superior'**
+  String get iqLevelSuperior;
+
+  /// No description provided for @iqLevelAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average'**
+  String get iqLevelAverage;
+
+  /// No description provided for @iqLevelNeedsImprovement.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs improvement'**
+  String get iqLevelNeedsImprovement;
+
+  /// No description provided for @resultsMessageExcellent.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent! You are a genius.'**
+  String get resultsMessageExcellent;
+
+  /// No description provided for @resultsMessageGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good job! Keep it up.'**
+  String get resultsMessageGood;
+
+  /// No description provided for @resultsMessagePractice.
+  ///
+  /// In en, this message translates to:
+  /// **'You need more practice. Keep it up!'**
+  String get resultsMessagePractice;
+
+  /// No description provided for @resultsTitleDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Results'**
+  String get resultsTitleDaily;
+
+  /// No description provided for @resultsTitleGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General Results'**
+  String get resultsTitleGeneral;
+
+  /// No description provided for @comeBackIn3Days.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already completed this test. Come back in 3 days!'**
+  String get comeBackIn3Days;
 }
 
 class _AppLocalizationsDelegate

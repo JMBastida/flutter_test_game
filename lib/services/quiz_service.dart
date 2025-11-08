@@ -61,4 +61,20 @@ class QuizService {
       return [];
     }
   }
+
+  Future<List<Question>> getIQTestQuestions(String languageCode) async {
+    // Lee el documento 'iq_test' en lugar de 'daily_quiz'
+    final doc = await _db.collection('config').doc('iq_test').get();
+    if (!doc.exists) return [];
+
+    final ids = List<String>.from(doc.data()!['question_ids'] ?? []);
+    if (ids.isEmpty) return [];
+
+    // Reutiliza la lógica de carga por IDs
+    final querySnapshot = await _db.collection('questions')
+        .where(FieldPath.documentId, whereIn: ids).get();
+
+    return querySnapshot.docs.map((doc) =>
+        Question.fromMap(doc.data(), doc.id, languageCode)).toList();
+  }
 }

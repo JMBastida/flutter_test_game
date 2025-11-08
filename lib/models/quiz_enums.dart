@@ -8,5 +8,6 @@ enum QuestionType {
 // Enum para el modo de juego, útil para el leaderboard
 enum QuizMode {
   daily,
-  general
+  general,
+  iq
 }

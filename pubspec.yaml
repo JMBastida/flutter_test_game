@@ -43,6 +43,8 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   liquid_glass_renderer: ^0.2.0-dev.3
+  lottie: ^3.3.2
+  flutter_svg: ^2.2.2
 
 dev_dependencies:
   flutter_test:
@@ -54,6 +56,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^5.0.0
+  flutter_native_splash: ^2.4.7
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -68,6 +71,8 @@ flutter:
   generate: true
   assets:
     - assets/images/bokeh-lights-3064.jpg
+    - assets/images/vertical_wall.jpg
+    - assets/animations/quiz_bump.json
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg
@@ -98,3 +103,28 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+# ... (tu sección 'dependencies' y 'dev_dependencies')
+
+flutter_native_splash:
+  # El color de fondo que debe tener la splash nativa.
+  # Debe ser un color sólido que coincida con tu fondo.
+  # Usemos el color base de tu degradado.
+  color: "#301934" # (Esto es un morado oscuro, ajústalo a tu gusto)
+
+  # Para el modo oscuro (si quieres que sea diferente)
+  color_dark: "#301934"
+
+  # Si tienes un logo (ej. 'assets/images/logo.png'), puedes ponerlo aquí.
+  # Si no, déjalo comentado y solo se verá el color de fondo.
+  # image: assets/images/logo.png
+
+  # Configuración específica de Android 12 (para el icono)
+  android_12:
+    # El color de fondo del icono
+    icon_background_color: "#301934"
+
+    # La imagen del icono (tu logo de nuevo)
+    # image: assets/images/logo.png
+
+    # Color del icono para el modo oscuro
+    icon_background_color_dark: "#301934"

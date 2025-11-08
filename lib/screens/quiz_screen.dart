@@ -1,4 +1,8 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:liquid_glass_renderer/liquid_glass_renderer.dart';
 import 'package:provider/provider.dart';
 import 'package:test_juego/l10n/app_localizations.dart'; // Para traducciones
 import 'package:test_juego/models/quiz_config_model.dart';
@@ -51,6 +55,10 @@ class _QuizScreenState extends State<QuizScreen> {
     List<Question> questions = [];
     if (widget.mode == QuizMode.daily) {
       questions = await _quizService.getDailyQuizQuestions(languageCode);
+    } else if (widget.mode == QuizMode.iq) {
+      print("--- DEBUG: Cargando preguntas del Test de CI ---");
+      questions = await _quizService.getIQTestQuestions(languageCode);
+
     } else {
       questions = await _quizService.getGeneralQuizQuestions(
           widget.config.questionCount, languageCode);
@@ -58,12 +66,12 @@ class _QuizScreenState extends State<QuizScreen> {
 
     // Inicializar el estado del quiz con las preguntas cargadas
     if (questions.isNotEmpty) {
-      _quizState.initQuiz(questions, widget.config.lives);
+      _quizState.initQuiz(questions, widget.config.lives, widget.mode);
     } else {
       // Manejar el caso de que no haya preguntas (mostrar error o volver)
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No se pudieron cargar las preguntas.')),
+          const SnackBar(content: Text('Could not load questions')),
         );
         Navigator.pop(context); // Vuelve a la pantalla anterior
       }
@@ -89,7 +97,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
               // 2. Preparamos el resultado que enviaremos a HomeScreen
               final resultToReturn = {
-                'score': quizState.score,
+                'score': quizState.finalScore,
                 'totalQuestions': quizState.totalQuestions,
               };
 
@@ -98,7 +106,7 @@ class _QuizScreenState extends State<QuizScreen> {
               await Navigator.of(context).push(
                 MaterialPageRoute(
                   builder: (context) => ResultsScreen(
-                    score: quizState.score,
+                    score: quizState.finalScore,
                     totalQuestions: quizState.totalQuestions,
                     mode: widget.mode,
                   ),
@@ -143,7 +151,15 @@ class _QuizScreenState extends State<QuizScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Pregunta ${quizState.currentIndex + 1} / ${quizState.totalQuestions}'),
+                      Text('${l10n.questionLabel} ${quizState.currentIndex + 1} / ${quizState.totalQuestions}'),
+                      Text(
+                        quizState.formattedElapsedTime, // <-- El nuevo getter
+                        style: const TextStyle(
+                          color: Colors.black45,
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                       Row(
                         children: List.generate(quizState.lives, (index) => Icon(Icons.favorite, color: Colors.red.shade400)),
                       ),
@@ -156,25 +172,39 @@ class _QuizScreenState extends State<QuizScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 20.0),
                       child: AspectRatio(
-                        aspectRatio: 16 / 9, // Proporción común para imágenes
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.network(
-                            currentQuestion.imageUrl!,
-                            fit: BoxFit.cover,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Center(
-                                child: CircularProgressIndicator(
-                                  value: loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                      loadingProgress.expectedTotalBytes!
-                                      : null,
-                                ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) =>
-                            const Center(child: Icon(Icons.broken_image, size: 50)),
+                        aspectRatio: 16 / 9,
+                        // 1. EL CONTENEDOR DE VIDRIO (EL MARCO)
+                        child: LiquidGlass.withOwnLayer(
+                          settings: const LiquidGlassSettings(
+                            thickness: 1, // Poca refracción, queremos estabilidad
+                            blur: 15.0, // Desenfoque alto
+                            glassColor: Color(0x1B8F04FF), // <-- Tinte blanco semitransparente (opaco)
+                          ),
+                          shape: LiquidRoundedSuperellipse(borderRadius: 12), // Bordes redondeados
+                          child: Padding(
+                            padding: const EdgeInsets.all(4.0), // Padding interno para que el borde se vea
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(8), // Borde interior un poco menor
+                              child: currentQuestion.imageUrl!.endsWith('.svg')
+                                  ? SvgPicture.network(
+                                currentQuestion.imageUrl!,
+                                fit: BoxFit.cover,
+                                // Si el SVG es blanco, lo ponemos sobre un fondo de color fijo
+                                placeholderBuilder: (context) => Container(
+                                    color: Colors.grey.shade200, // Fondo gris claro para SVGs blancos
+                                    child: const Center(child: CircularProgressIndicator(color: Colors.purple))),
+                              )
+                                  : Image.network(
+                                currentQuestion.imageUrl!,
+                                fit: BoxFit.cover,
+                                loadingBuilder: (context, child, loadingProgress) {
+                                  if (loadingProgress == null) return child;
+                                  return const Center(child: CircularProgressIndicator(color: Colors.white));
+                                },
+                                errorBuilder: (context, error, stackTrace) =>
+                                const Center(child: Icon(Icons.broken_image, size: 50, color: Colors.white)),
+                              ),
+                            ),
                           ),
                         ),
                       ),
